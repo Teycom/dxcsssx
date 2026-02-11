@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Avaliação Médica | Atestado Digital</title>
+  <meta name="description" content="Complete sua avaliação médica para emissão do atestado digital.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <div class="logo-icon">🏥</div>
+          <span>MedDigital</span>
+        </div>
+        <div class="header-badge">🔒 Seguro</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Progress Bar -->
+  <div class="progress-container">
+    <div class="container">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 15%"></div>
+      </div>
+      <p class="progress-text" id="progressText">Iniciando avaliação...</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="quiz-main">
+    <div class="container">
+      
+      <!-- QUESTÃO 1: Sintoma Principal -->
+      <div class="question-card" id="q1">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Qual sintoma está dominando seu corpo <span style="color: var(--accent);">AGORA</span>?</h2>
+            <p class="card-subtitle">Selecione o sintoma mais intenso no momento</p>
+          </div>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectOption(1, 'gripe', 'Gripe/Febre/Fraqueza')">
+              <div class="option-icon gripe">🤒</div>
+              <div>
+                <div class="option-text">Gripe / Febre / Fraqueza</div>
+                <div class="option-subtext">Tosse, coriza, mal-estar geral</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(1, 'dor', 'Dor Muscular/Articular')">
+              <div class="option-icon dor">💪</div>
+              <div>
+                <div class="option-text">Dor Muscular / Articular</div>
+                <div class="option-subtext">Dores no corpo, limitação de movimento</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(1, 'cabeca', 'Enxaqueca/Tontura')">
+              <div class="option-icon cabeca">🧠</div>
+              <div>
+                <div class="option-text">Enxaqueca / Tontura</div>
+                <div class="option-subtext">Dor de cabeça intensa, vertigem</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(1, 'estomago', 'Mal-estar Gástrico')">
+              <div class="option-icon estomago">🤢</div>
+              <div>
+                <div class="option-text">Mal-estar Gástrico</div>
+                <div class="option-subtext">Náuseas, azia, cólicas abdominais</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(1, 'ansiedade', 'Crise de Ansiedade')">
+              <div class="option-icon ansiedade">💭</div>
+              <div>
+                <div class="option-text">Crise de Ansiedade / Estresse</div>
+                <div class="option-subtext">Aperto no peito, insônia, nervosismo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-info" id="alert1" style="display: none;">
+          <span class="alert-icon">🤖</span>
+          <div class="alert-content">Detectamos padrão de <strong id="sintomaDetectado"></strong>. Iniciando protocolo de análise...</div>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 2: Tempo dos Sintomas -->
+      <div class="question-card hidden" id="q2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Há quanto tempo seu organismo pede socorro?</h2>
+            <p class="card-subtitle">Isso ajuda a determinar a necessidade de repouso</p>
+          </div>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectOption(2, 'hoje', 'Começou hoje')">
+              <div class="option-icon" style="background: #fee2e2;">⏰</div>
+              <div>
+                <div class="option-text">Começou hoje (agora há pouco)</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(2, 'ontem', 'Desde ontem')">
+              <div class="option-icon" style="background: #fef3c7;">📅</div>
+              <div>
+                <div class="option-text">Desde ontem</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(2, '48h', 'Mais de 48h')">
+              <div class="option-icon" style="background: #fce7f3;">⚠️</div>
+              <div>
+                <div class="option-text">Mais de 48 horas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 3: Escala de Dor (Slider) -->
+      <div class="question-card hidden" id="q3">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Em uma escala de 1 a 10, seu corpo está pedindo para parar?</h2>
+            <p class="card-subtitle">Avalie a intensidade dos seus sintomas</p>
+          </div>
+          <div class="slider-container">
+            <input type="range" min="1" max="10" value="5" class="slider" id="painSlider" oninput="updateSlider(this.value)">
+            <div class="slider-labels">
+              <span>Leve (1)</span>
+              <span>Moderado (5)</span>
+              <span>Intenso (10)</span>
+            </div>
+            <div class="slider-value" id="sliderValue">
+              Nível 5: Desconforto significativo
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="nextQuestion(3)" style="margin-top: 20px;">
+            Continuar Avaliação →
+          </button>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 4: Sinais de Alerta (Múltipla escolha) -->
+      <div class="question-card hidden" id="q4">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Você apresenta algum desses sinais de alerta?</h2>
+            <p class="card-subtitle">Marque todos que se aplicam ao seu caso</p>
+          </div>
+          <div class="options-grid" id="checkboxGroup4">
+            <label class="checkbox-option" onclick="toggleCheckbox(this, 'febre')">
+              <div class="checkbox-box"></div>
+              <div class="checkbox-text">Febre acima de 37,5°C</div>
+            </label>
+            <label class="checkbox-option" onclick="toggleCheckbox(this, 'cama')">
+              <div class="checkbox-box"></div>
+              <div class="checkbox-text">Dificuldade para levantar da cama</div>
+            </label>
+            <label class="checkbox-option" onclick="toggleCheckbox(this, 'vomito')">
+              <div class="checkbox-box"></div>
+              <div class="checkbox-text">Vômitos ou náuseas persistentes</div>
+            </label>
+            <label class="checkbox-option" onclick="toggleCheckbox(this, 'dor_intensa')">
+              <div class="checkbox-box"></div>
+              <div class="checkbox-text">Dor intensa ao movimentar</div>
+            </label>
+            <label class="checkbox-option" onclick="toggleCheckbox(this, 'falta_ar')">
+              <div class="checkbox-box"></div>
+              <div class="checkbox-text">Falta de ar ou dificuldade para respirar</div>
+            </label>
+          </div>
+          <button class="btn btn-primary" onclick="submitCheckboxes(4)" style="margin-top: 20px;">
+            Continuar →
+          </button>
+        </div>
+        <div class="alert alert-warning" id="alert4" style="display: none; margin-top: 16px;">
+          <span class="alert-icon">⚠️</span>
+          <div class="alert-content"><strong>Nível crítico detectado.</strong> Repouso médico é fortemente recomendado para sua recuperação.</div>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 5: Remédio Caseiro -->
+      <div class="question-card hidden" id="q5">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Já tentou "aguentar" tomando remédio caseiro?</h2>
+            <p class="card-subtitle">Informe se já fez alguma tentativa de alívio</p>
+          </div>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectOption(5, 'nao_resolveu', 'Remédio não resolveu')">
+              <div class="option-icon" style="background: #fecaca;">💊</div>
+              <div>
+                <div class="option-text">Sim, tomei remédio e não resolveu</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(5, 'caseiro', 'Só chá/caseiro')">
+              <div class="option-icon" style="background: #fde68a;">🍵</div>
+              <div>
+                <div class="option-text">Só chá ou remédio caseiro</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(5, 'nada', 'Estou aguentando')">
+              <div class="option-icon" style="background: #e5e7eb;">❌</div>
+              <div>
+                <div class="option-text">Não tomei nada (estou aguentando)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-danger" id="alert5" style="display: none; margin-top: 16px;">
+          <span class="alert-icon">⚠️</span>
+          <div class="alert-content"><strong>Atenção:</strong> Postergar tratamento adequado pode aumentar o tempo de recuperação e risco de complicações.</div>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 6: Trabalho e Foco -->
+      <div class="question-card hidden" id="q6">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Seu trabalho exige foco mental ou operação de máquinas?</h2>
+            <p class="card-subtitle">Isso determina a necessidade de atestado prioritário</p>
+          </div>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectOption(6, 'raciocinio', 'Foco mental')">
+              <div class="option-icon" style="background: #dbeafe;">🧠</div>
+              <div>
+                <div class="option-text">Sim, preciso raciocinar claramente</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(6, 'maquinas', 'Opero máquinas')">
+              <div class="option-icon" style="background: #fee2e2;">⚙️</div>
+              <div>
+                <div class="option-text">Sim, opero máquinas/veículos</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(6, 'presenca', 'Preciso estar presente')">
+              <div class="option-icon" style="background: #dcfce7;">👤</div>
+              <div>
+                <div class="option-text">Preciso estar presente, mas não opero máquinas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-danger" id="alert6" style="display: none; margin-top: 16px;">
+          <span class="alert-icon">🚨</span>
+          <div class="alert-content"><strong>Risco de acidente detectado!</strong> Atestado prioritário indicado para sua segurança e dos outros.</div>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 7: Piora no Trabalho -->
+      <div class="question-card hidden" id="q7">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Se você for trabalhar hoje, sente que vai piorar?</h2>
+            <p class="card-subtitle">Avalie honestamente sua condição</p>
+          </div>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectOption(7, 'sim', 'Vou me sentir pior')">
+              <div class="option-icon" style="background: #fecaca;">😔</div>
+              <div>
+                <div class="option-text">Sim, vou me sentir pior</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(7, 'talvez', 'Talvez')">
+              <div class="option-icon" style="background: #fef3c7;">🤔</div>
+              <div>
+                <div class="option-text">Talvez</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(7, 'nao_renderei', 'Não renderei nada')">
+              <div class="option-icon" style="background: #e5e7eb;">📉</div>
+              <div>
+                <div class="option-text">Não vou piorar, mas não renderei nada</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-info" id="alert7" style="display: none; margin-top: 16px;">
+          <span class="alert-icon">💡</span>
+          <div class="alert-content">Entendido. <strong>Sua saúde é prioridade</strong> sobre produtividade temporária.</div>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 8: Quando Precisa -->
+      <div class="question-card hidden" id="q8">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Você precisa justificar ausência para:</h2>
+          </div>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectOption(8, 'hoje', 'Hoje (urgente)')">
+              <div class="option-icon" style="background: #fecaca;">🔴</div>
+              <div>
+                <div class="option-text">Hoje (urgente)</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(8, 'amanha', 'Amanhã')">
+              <div class="option-icon" style="background: #fef3c7;">🟡</div>
+              <div>
+                <div class="option-text">Amanhã</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(8, 'retroativo', 'Retroativo')">
+              <div class="option-icon" style="background: #e0e7ff;">📄</div>
+              <div>
+                <div class="option-text">Retroativo (ontem)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 9: CID -->
+      <div class="question-card hidden" id="q9">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Sua empresa exige CID específico no documento?</h2>
+          </div>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectOption(9, 'sim', 'Sim, RH pede código')">
+              <div class="option-icon" style="background: #dbeafe;">📋</div>
+              <div>
+                <div class="option-text">Sim, RH pede código</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(9, 'nao_sei', 'Não sei')">
+              <div class="option-icon" style="background: #fef3c7;">❓</div>
+              <div>
+                <div class="option-text">Não sei</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectOption(9, 'nao', 'Aceitam atestado simples')">
+              <div class="option-icon" style="background: #dcfce7;">✅</div>
+              <div>
+                <div class="option-text">Não, aceitam atestado simples</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-info" style="margin-top: 16px;">
+          <span class="alert-icon">🤖</span>
+          <div class="alert-content"><strong>IA Médica:</strong> Nosso sistema selecionará automaticamente o CID mais adequado ao seu caso clínico.</div>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 10: Nome Completo -->
+      <div class="question-card hidden" id="q10">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Qual seu nome completo para o laudo oficial?</h2>
+            <p class="card-subtitle">Digite conforme aparece em seu documento</p>
+          </div>
+          <div class="input-group">
+            <input type="text" class="input-field" id="nomeInput" placeholder="Ex: João Silva Santos" oninput="updateNomePreview(this.value)">
+            <div class="input-valid" id="nomeValid" style="display: none;">
+              <span>✓</span>
+              <span>Nome validado para laudo</span>
+            </div>
+          </div>
+          <div id="nomePreview" style="background: var(--primary-light); padding: 12px; border-radius: 8px; margin-top: 16px; display: none;">
+            <small style="color: var(--gray-500);">Gerando laudo para:</small>
+            <div style="font-weight: 600; color: var(--primary-dark);" id="nomePreviewText"></div>
+          </div>
+          <button class="btn btn-primary" onclick="submitNome()" style="margin-top: 20px;" id="btnNome" disabled>
+            Continuar →
+          </button>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 11: CPF -->
+      <div class="question-card hidden" id="q11">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Seu CPF para validação digital do documento</h2>
+            <p class="card-subtitle">Obrigatório para assinatura ICP-Brasil</p>
+          </div>
+          <div class="input-group">
+            <input type="text" class="input-field" id="cpfInput" placeholder="000.000.000-00" maxlength="14" oninput="formatCPF(this)">
+            <div class="input-valid" id="cpfValid" style="display: none;">
+              <span>✓</span>
+              <span>CPF validado para assinatura digital</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="submitCPF()" style="margin-top: 20px;" id="btnCPF" disabled>
+            Continuar →
+          </button>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 12: Email -->
+      <div class="question-card hidden" id="q12">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Email para envio do documento</h2>
+            <p class="card-subtitle">Você receberá o PDF em segundos após aprovação</p>
+          </div>
+          <div class="input-group">
+            <input type="email" class="input-field" id="emailInput" placeholder="seu@email.com" oninput="validateEmail(this.value)">
+            <div class="input-valid" id="emailValid" style="display: none;">
+              <span>✓</span>
+              <span>Email validado</span>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="submitEmail()" style="margin-top: 20px;" id="btnEmail" disabled>
+            Continuar →
+          </button>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 13: Confirmação -->
+      <div class="question-card hidden" id="q13">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Confirmação de Veracidade</h2>
+            <p class="card-subtitle">Último passo antes da análise médica final</p>
+          </div>
+          <label class="checkbox-option" onclick="toggleConfirm(this)" style="padding: 20px; border-width: 2px;">
+            <div class="checkbox-box"></div>
+            <div>
+              <div class="checkbox-text" style="font-weight: 600; margin-bottom: 4px;">Sim, confirmo a veracidade dos sintomas</div>
+              <div style="font-size: 12px; color: var(--gray-500);">Declaro que as informações fornecidas são verdadeiras sob responsabilidade</div>
+            </div>
+          </label>
+          <div style="background: var(--accent-light); padding: 12px; border-radius: 8px; margin-top: 16px; font-size: 12px; color: var(--accent);">
+            <strong>Aviso legal:</strong> Falsidade em documento médico constitui crime previsto no art. 299 do Código Penal Brasileiro.
+          </div>
+          <button class="btn btn-primary" onclick="submitConfirm()" style="margin-top: 20px;" id="btnConfirm" disabled>
+            Prosseguir para Assinatura →
+          </button>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 14: Assinatura Digital -->
+      <div class="question-card hidden" id="q14">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Assinatura Digital do Paciente</h2>
+            <p class="card-subtitle">Toque e arraste para assinar no quadro abaixo</p>
+          </div>
+          <div class="signature-container">
+            <div class="signature-label">Toque e arraste para assinar</div>
+            <canvas class="signature-canvas" id="signatureCanvas"></canvas>
+            <button class="signature-clear" onclick="clearSignature()">Limpar assinatura</button>
+          </div>
+          <button class="btn btn-primary" onclick="submitSignature()" style="margin-top: 20px;" id="btnSignature" disabled>
+            Confirmar Assinatura →
+          </button>
+        </div>
+      </div>
+
+      <!-- QUESTÃO 15: Dias de Repouso -->
+      <div class="question-card hidden" id="q15">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">A IA recomenda repouso. Você precisa de:</h2>
+          </div>
+          <div class="options-grid">
+            <div class="option-card" onclick="selectDays(1)">
+              <div class="option-icon" style="background: #fef3c7;">1️⃣</div>
+              <div>
+                <div class="option-text">1 dia (24 horas)</div>
+                <div class="option-subtext">Repouso parcial</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectDays(2)">
+              <div class="option-icon" style="background: #fde68a;">2️⃣</div>
+              <div>
+                <div class="option-text">2 dias (48 horas)</div>
+                <div class="option-subtext">Repouso recomendado</div>
+              </div>
+            </div>
+            <div class="option-card" onclick="selectDays('ia')">
+              <div class="option-icon" style="background: #dbeafe;">🤖</div>
+              <div>
+                <div class="option-text">Deixar a IA decidir</div>
+                <div class="option-subtext">Baseado nos seus sintomas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Loading Screen -->
+  <div class="loading-screen hidden" id="loadingScreen">
+    <div class="loading-icon">
+      <div class="loading-spinner"></div>
+    </div>
+    <div class="loading-text">🤖 IA Médica Processando...</div>
+    <div class="loading-bar">
+      <div class="loading-progress" id="loadingProgress" style="width: 0%"></div>
+    </div>
+    <div class="loading-status" id="loadingStatus">Analisando padrões de sintomas...</div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay hidden" id="modal">
+    <div class="modal">
+      <h3 class="modal-title" id="modalTitle">Título</h3>
+      <p class="modal-text" id="modalText">Texto do modal</p>
+      <div class="modal-buttons" id="modalButtons">
+        <button class="modal-btn modal-btn-primary" onclick="closeModal()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/quiz.js"></script>
+</body>
+</html>

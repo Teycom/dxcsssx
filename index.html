@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Atestado Médico Digital | Emissão Imediata</title>
+  <meta name="description" content="Atestado médico digital válido em todo Brasil. Emissão em minutos com validação ICP-Brasil.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- Meta tags para Facebook/TikTok -->
+  <meta property="og:title" content="Atestado Médico Digital - Emissão Imediata">
+  <meta property="og:description" content="Documento válido nacionalmente. Receba em minutos no seu email.">
+  <meta property="og:type" content="website">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>">
+  
+  <style>
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 50%, #f0f9ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-bg-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(circle at 20% 50%, rgba(5, 150, 105, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(8, 145, 178, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    
+    .hero-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 16px 100px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    
+    .logo-mini {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 16px;
+    }
+    
+    .secure-badge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.1);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+    
+    .main-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      color: #92400e;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      animation: pulse-badge 2s infinite;
+    }
+    
+    @keyframes pulse-badge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+    
+    .main-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gray-900);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    
+    .main-title .highlight {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .main-title .urgent {
+      color: var(--accent);
+    }
+    
+    .subtitle {
+      font-size: 16px;
+      color: var(--gray-600);
+      line-height: 1.6;
+      margin-bottom: 28px;
+    }
+    
+    .features-mini {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--gray-700);
+    }
+    
+    .feature-check {
+      width: 22px;
+      height: 22px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    
+    .cta-container {
+      margin-top: auto;
+    }
+    
+    .cta-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 20px 24px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(5, 150, 105, 0.35);
+      transition: all 0.3s ease;
+      margin-bottom: 16px;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(5, 150, 105, 0.45);
+    }
+    
+    .cta-button .arrow {
+      transition: transform 0.3s ease;
+    }
+    
+    .cta-button:hover .arrow {
+      transform: translateX(4px);
+    }
+    
+    .trust-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--gray-500);
+    }
+    
+    .social-proof-hero {
+      background: white;
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      margin-bottom: 16px;
+    }
+    
+    .avatar-stack {
+      display: flex;
+    }
+    
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid white;
+      margin-left: -8px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    
+    .avatar:first-child {
+      margin-left: 0;
+    }
+    
+    .social-text {
+      font-size: 13px;
+      color: var(--gray-600);
+    }
+    
+    .social-text strong {
+      color: var(--gray-900);
+    }
+    
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.03) 100%);
+      padding: 12px 16px 20px;
+      z-index: 10;
+    }
+    
+    .bottom-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 16px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35);
+      animation: pulse-red 2s infinite;
+    }
+    
+    @keyframes pulse-red {
+      0%, 100% { box-shadow: 0 4px 16px rgba(220, 38, 38, 0.35); }
+      50% { box-shadow: 0 6px 24px rgba(220, 38, 38, 0.5); }
+    }
+    
+    .bottom-cta-text {
+      position: fixed;
+      bottom: 76px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--gray-500);
+      padding: 0 16px;
+    }
+    
+    .highlight-text {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    
+    .urgency-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(220, 38, 38, 0.1);
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    
+    .urgency-pill .dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink 1s infinite;
+    }
+    
+    @media (max-width: 380px) {
+      .main-title {
+        font-size: 28px;
+      }
+      
+      .trust-row {
+        gap: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero-section">
+    <div class="hero-bg-pattern"></div>
+    
+    <div class="hero-content">
+      <div class="container">
+        <div class="top-bar">
+          <div class="logo-mini">
+            <span>🏥</span>
+            <span>MedDigital</span>
+          </div>
+          <div class="secure-badge">
+            <span>🔒</span>
+            <span>Site Seguro</span>
+          </div>
+        </div>
+        
+        <div class="main-badge">
+          <span>⚡</span>
+          <span>Emissão em até 5 minutos</span>
+        </div>
+        
+        <h1 class="main-title">
+          Seu <span class="highlight">Atestado Médico</span> Digital <span class="urgent">em Minutos</span>
+        </h1>
+        
+        <p class="subtitle">
+          Documento válido em todo território nacional com assinatura digital ICP-Brasil. Sem filas, sem espera.
+        </p>
+        
+        <div class="features-mini">
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>Válido para empresas, faculdades e órgãos públicos</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>Receba direto no email em formato PDF</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>Consulta médica virtual inclusa</span>
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">✓</div>
+            <span>Pagamento único, sem assinatura</span>
+          </div>
+        </div>
+        
+        <div class="social-proof-hero">
+          <div class="avatar-stack">
+            <div class="avatar">JM</div>
+            <div class="avatar">AL</div>
+            <div class="avatar">CK</div>
+            <div class="avatar">+</div>
+          </div>
+          <div class="social-text">
+            <strong>2.847 pessoas</strong> usaram hoje
+          </div>
+        </div>
+        
+        <div class="trust-row">
+          <div class="trust-item">
+            <span>🛡️</span>
+            <span>100% Seguro</span>
+          </div>
+          <div class="trust-item">
+            <span>✓</span>
+            <span>Validade Legal</span>
+          </div>
+          <div class="trust-item">
+            <span>⚡</span>
+            <span>Entrega Imediata</span>
+          </div>
+        </div>
+        
+        <div class="cta-container">
+          <a href="quiz.html" class="cta-button">
+            <span>Quero Meu Atestado Agora</span>
+            <span class="arrow">→</span>
+          </a>
+          
+          <div class="urgency-pill">
+            <span class="dot"></span>
+            <span>Vagas limitadas para hoje</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="bottom-bar">
+      <div class="container">
+        <div class="bottom-cta-text">
+          ⚠️ <span class="highlight-text">Atenção:</span> Protocolo médico expira em <span id="countdown-mini">09:59</span>
+        </div>
+        <a href="quiz.html" class="bottom-cta">
+          <span>INICIAR AVALIAÇÃO MÉDICA</span>
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Countdown
+    function updateCountdown() {
+      const now = new Date();
+      const minutes = 9 - (now.getMinutes() % 10);
+      const seconds = 59 - now.getSeconds();
+      document.getElementById('countdown-mini').textContent = 
+        `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    
+    // Animação de entrada
+    document.addEventListener('DOMContentLoaded', function() {
+      const elements = document.querySelectorAll('.main-badge, .main-title, .subtitle, .features-mini, .social-proof-hero');
+      elements.forEach((el, i) => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          el.style.transition = 'all 0.5s ease';
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        }, i * 100);
+      });
+    });
+  </script>
+</body>
+</html>
